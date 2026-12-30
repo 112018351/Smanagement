@@ -12,7 +12,7 @@ namespace MVCDbLatets.Controllers
             _context = context;
         }
 
-
+        [HttpGet]
         public async Task<IActionResult> GetAllStudents()
         {
             var students = await _context.Students.ToListAsync();
