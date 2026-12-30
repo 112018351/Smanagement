@@ -18,5 +18,17 @@ namespace MVCDbLatets.Controllers
             var students = await _context.Students.ToListAsync();
             return View(students);  
         }
+        [HttpPost]
+        public async Task<IActionResult> CreateStudent(Student student)
+        {
+         if(ModelState.IsValid)
+            
+            {
+             var std =  _context.Add(student);
+               await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(GetAllStudents));
+            }
+          return View(student);
+        }
     }
 }
