@@ -18,6 +18,13 @@ namespace MVCDbLatets.Controllers
             var students = await _context.Students.ToListAsync();
             return View(students);  
         }
+
+        // Display Create Student form
+        [HttpGet]
+        public async Task<IActionResult> Create()
+        {
+            return View();
+        }
         [HttpPost]
         public async Task<IActionResult> CreateStudent(Student student)
         {
